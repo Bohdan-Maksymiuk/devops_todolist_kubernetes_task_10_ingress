@@ -15,8 +15,8 @@ kubectl -n todoapp get ingress todoapp-ingress
 ```
 
 Bootstrap installs ingress-nginx, waits for its controller to become ready,
-then applies `infrastructure/ingress/ingress.yml`. Existing application and MySQL
-manifests remain in `.infrastructure`. The ingress is in the `todoapp` namespace
+then applies `infrastructure/ingress/ingress.yml`. Application, MySQL, and ingress
+manifests all live under `infrastructure/`. The ingress is in the `todoapp` namespace
 so it can route to `todoapp-service` on service port 80 (container port 8080).
 The controller is pinned to the `ingress-ready=true` node, where `cluster.yml`
 maps host ports 80 and 443.
